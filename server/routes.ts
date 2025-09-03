@@ -3,6 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertMarketingTaskSchema } from "@shared/schema";
 import { z } from "zod";
+import { seedSampleData } from "./seed-data";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Get all marketing tasks
@@ -106,6 +107,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(tasks);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch tasks by platform" });
+    }
+  });
+
+  // Seed sample data endpoint (for demo purposes)
+  app.post("/api/seed-data", async (req, res) => {
+    try {
+      await seedSampleData();
+      res.json({ message: "Sample data seeded successfully" });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to seed data" });
     }
   });
 
